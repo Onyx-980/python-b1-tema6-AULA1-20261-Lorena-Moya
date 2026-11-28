@@ -70,12 +70,20 @@ from nltk.sentiment import SentimentIntensityAnalyzer
 nltk.download("vader_lexicon")
 
 def sentiment_analysis(text):
-    #Write your code here
-    pass
+    # creem funció per analitzar el sentiment del text
+    sentiments = SentimentIntensityAnalyzer()
+    score = sentiments.polarity_scores(text)
+    if score["compound"] > 0.05: # si la puntuació és més gran que 0.05, retornarem "Positive"
+        return "Positive"
+    elif score["compound"] < -0.05: # si la puntuació és menor que -0.05, retornarem "Negative"
+        return "Negative"
+    else:
+        return "Neutral"    # si la puntuació és entre -0.05 i 0.05, retornarem "Neutral"
+
 
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
 # Si vols provar el teu codi, descomenta les línies següents i executa l'script
 
-# text = "This product is okay."
+# text = "I love going to the beach on a sunny day, but I hate getting sunburned."
 # print(sentiment_analysis(text))
