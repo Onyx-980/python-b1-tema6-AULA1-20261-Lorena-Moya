@@ -61,15 +61,32 @@ Nota: Verifiqueu que el fitxer de logs s'hagi creat.
 import logging
 
 def count_letters(names):
-    #Write your code here
-    pass
+  
+    # Creem un diccionari buit per comptar les lletres
+    letter_counts = {}
+
+    # Recorrem cada nom i cada lletra
+    for name in names:
+        for letter in name:
+            letter_counts[letter] = letter_counts.get(letter, 0) + 1
+
+    return letter_counts
 
 
 def create_log(names):
-    #Write your code here
-    pass
+    # Cridem a count_letters per obtenir el diccionari
+    letter_counts = count_letters(names)
+
+    # Configurem el log: es guarda a production.log amb nivell DEBUG
+    logging.basicConfig(filename='production.log', level=logging.DEBUG)
+
+    # Guardem el diccionari al fitxer de registre
+    logging.info(f'Letter counts: {letter_counts}')
+
 
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
 # Si vols provar el teu codi, descomenta les línies següents i executa l'script
-# create_log(["Juan", "Pedro", "Marta"])
+
+# crete_log(["Juan", "Pedro", "Marta"])
+
